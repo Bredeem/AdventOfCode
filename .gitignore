@@ -1,3 +1,6 @@
+# AoC: inputs must not be published, session is secret
 **/*input.txt
-.python-version
 session
+
+# Python
+__pycache__/

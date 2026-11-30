@@ -1,25 +1,28 @@
-INPUT_FILE = "input.txt"
-# INPUT_FILE = "test_input.txt"
+import sys
+
+from aoc.utils import read_input
 
 
-def part1():
+def parse(text: str):
+    return text.splitlines()
 
-    print(f"Part 1: ")
+
+def part1(data):
+
+    return None
 
 
-def part2():
+def part2(data):
 
-    print(f"Part 2: ")
+    return None
 
 
 def main():
-    with open(INPUT_FILE, "r") as f:
-        input_string = f.read()
-
-    # part1()
-    # part2()
+    test = "-t" in sys.argv
+    data = parse(read_input(__file__, test=test))
+    print("Part 1:", part1(data))
+    print("Part 2:", part2(data))
 
 
 if __name__ == "__main__":
     main()
-
