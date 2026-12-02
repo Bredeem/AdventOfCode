@@ -7,7 +7,6 @@ ORDER = ["r", "o", "y", "g", "b", "v"]
 
 
 def parse(text: str) -> list[str]:
-    """Usual format you want input in. Can be changed for certain tasks"""
     return [c for c in text.strip()]
 
 
@@ -30,10 +29,6 @@ def part1(data: list[str]):
         cur_pos = ORDER[pos_idx]
 
     return distance
-
-
-def find_furthest_waypoint():
-    pass
 
 
 def part2(data: list[str]):

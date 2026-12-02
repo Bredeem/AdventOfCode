@@ -21,5 +21,5 @@ def main() -> None:
     args = p.parse_args()
     if args.cmd == "fetch":
         fetch(args.year, args.day)
-    else:
+    elif args.cmd == "run":
         run(args.year, args.day, test=args.test)

@@ -13,10 +13,10 @@ def run(year: int, day: int, test=False) -> None:
 
     spec = importlib.util.spec_from_file_location(f"aoc_{year}_d{day:02}", script)
     if not spec or not spec.loader:
-        raise SystemExit()
+        raise SystemExit("Couldn't create spec")
     mod = importlib.util.module_from_spec(spec)
     if not mod:
-        raise SystemExit()
+        raise SystemExit("Couldn't create module from spec")
     spec.loader.exec_module(mod)
 
     text = read_input(str(script), test=test)
