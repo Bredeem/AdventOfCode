@@ -20,18 +20,18 @@ def string_match(s: str, pattern: str):
 
 
 # Unefficient, works on short codes
-def find_shortest_instruction(barcode: str):
-    unique_letters = list(OrderedDict.fromkeys(barcode))
+def find_shortest_instruction(code: str):
+    unique_letters = list(OrderedDict.fromkeys(code))
     if "?" in unique_letters:
         if len(unique_letters) == 1:
             return 1
         unique_letters.remove("?")
-    for n in range(len(unique_letters), len(barcode) + 1):
+    for n in range(len(unique_letters), len(code) + 1):
         for p in product(unique_letters, repeat=n):
-            if string_match(barcode, "".join(p)):
+            if string_match(code, "".join(p)):
                 return len(p)
 
-    print(barcode)
+    print(code)
     print("Shouldn't be reachable")
     return -9999
 
@@ -39,8 +39,9 @@ def find_shortest_instruction(barcode: str):
 def part1(data: list[str]):
     instructions = 0
 
-    for barcode in data:
-        res = find_shortest_instruction(barcode)
+    for code in data:
+        # res = find_shortest_instruction(code)  # Original part1 code
+        res = find_instuction_length(code)  # Using part2 code
         # print(res)
         instructions += res
 
@@ -69,13 +70,17 @@ def efficient_find(length: int, code: str):
     return True
 
 
-def part2(data: list[str]):
-    barcode = "".join(data)
-    for n in range(1, len(barcode)):
-        if efficient_find(n, barcode):
+def find_instuction_length(code: str):
+    for n in range(1, len(code) + 1):
+        if efficient_find(n, code):
             return n
+    print("Shouldn't be reachable")
+    return -9999
 
-    return None
+
+def part2(data: list[str]):
+    code = "".join(data)
+    return find_instuction_length(code)
 
 
 def main():
